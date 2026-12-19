@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gita Olympiad 2026 — Entering Portal...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: #f8fafc;
+        background: radial-gradient(circle at 20% 20%, #163a5f 0%, #0b1f33 55%, #071422 100%);
+        overflow: hidden;
+      }
+
+      /* Subtle golden glow rings */
+      .glow-ring {
+        position: fixed;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        border: 1px solid rgba(251, 191, 36, 0.14);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: pulseRing 4s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .glow-ring.second {
+        width: 720px;
+        height: 720px;
+        animation-delay: 1.5s;
+        opacity: 0.5;
+      }
+
+      @keyframes pulseRing {
+        0%, 100% {
+          transform: translate(-50%, -50%) scale(0.96);
+          opacity: 0.25;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.04);
+          opacity: 0.55;
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 520px;
+        background: rgba(11, 31, 51, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        border-radius: 28px;
+        padding: 36px 28px;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+    .emblem {
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #b45309, #fbbf24, #d97706);
+        padding: 3px;
+        box-shadow: 0 0 28px rgba(251, 191, 36, 0.42);
+        overflow: hidden;
+      }
+
+      .emblem-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #0b1f33;
+      }
+
+      .emblem-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        display: block;
+      }
+
+      h1 {
+        font-family: "Cinzel", serif;
+        font-size: 1.75rem;
+        color: #fde68a;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+      }
+
+      .subtitle {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(253, 230, 138, 0.72);
+        margin-bottom: 22px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.12);
+        border: 1px solid rgba(251, 191, 36, 0.32);
+        color: #fcd34d;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fbbf24;
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+
+      .shloka-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 3px solid #fbbf24;
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 24px;
+        min-height: 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: opacity 0.4s ease;
+      }
+
+      .shloka-sanskrit {
+        font-family: "Noto Sans Devanagari", sans-serif;
+        font-size: 1.05rem;
+        color: #fcd34d;
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+
+      .shloka-meaning {
+        font-size: 0.86rem;
+        color: #e2e8f0;
+        font-style: italic;
+        line-height: 1.45;
+      }
+
+      .shloka-ref {
+        font-size: 0.72rem;
+        color: #94a3b8;
+        margin-top: 6px;
+        letter-spacing: 0.05em;
+      }
+
+      .progress-wrap {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #d97706, #fbbf24, #fde68a);
+        transition: width 1s linear;
+      }
+
+      .timer-text {
+        font-size: 0.88rem;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+      }
+
+      .timer-text strong {
+        color: #fde68a;
+        font-size: 1rem;
+      }
+
+      .notice {
+        font-size: 0.78rem;
+        color: #94a3b8;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 12px;
+        background: linear-gradient(120deg, #b45309, #f59e0b, #fbbf24);
+        color: #0b1f33;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.15s ease, opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        opacity: 0.94;
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 28px 20px;
+        }
+        h1 {
+          font-size: 1.45rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow-ring"></div>
+    <div class="glow-ring second"></div>
+
+    <main class="card">
+<div class="emblem">
+        <div class="emblem-inner">
+          <img
+            src="/krishna-eyes.jpg"
+            alt="Lord Krishna peacock feather and tilak"
+          />
+        </div>
+      </div>
+
+      <h1>Gita Olympiad 2026</h1>
+      <p class="subtitle">Wisdom of Kurukshetra</p>
+
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="statusText">Preparing your registration portal...</span>
+      </div>
+
+      <div class="shloka-box" id="shlokaBox">
+        <p class="shloka-sanskrit" id="shlokaSanskrit"></p>
+        <p class="shloka-meaning" id="shlokaMeaning"></p>
+        <p class="shloka-ref" id="shlokaRef"></p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <p class="timer-text">
+        Redirecting in <strong id="countdown">15</strong> seconds...
+      </p>
+
+      <p class="notice">
+        Please wait a moment while the registration form wakes up. Keep your
+        school details and ₹250 UPI payment screenshot ready!
+      </p>
+
+      <a
+        href="https://gita-olympiad.onrender.com/"
+        class="btn"
+      >
+        Open Portal Now →
+      </a>
+    </main>
+
+    <script>
+      const TARGET_URL = "https://gita-olympiad.onrender.com/";
+      const WAIT_SECONDS = 15;
+
+      // Wake up the Render server immediately in the background
+      fetch(TARGET_URL, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+
+      const shlokas = [
+        {
+          sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।",
+          meaning: "You have the right to perform your duty, but not to the fruits of action.",
+          ref: "— Bhagavad Gita 2.47",
+        },
+        {
+          sanskrit: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।",
+          meaning: "In this world, there is nothing as purifying as true knowledge.",
+          ref: "— Bhagavad Gita 4.38",
+        },
+        {
+          sanskrit: "योगः कर्मसु कौशलम् ।",
+          meaning: "Excellence in action is true Yoga.",
+          ref: "— Bhagavad Gita 2.50",
+        },
+        {
+          sanskrit: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।",
+          meaning: "Lift yourself up by your own mind; never let yourself fall.",
+          ref: "— Bhagavad Gita 6.5",
+        },
+      ];
+
+      let shlokaIndex = 0;
+      const box = document.getElementById("shlokaBox");
+      const sanskritEl = document.getElementById("shlokaSanskrit");
+      const meaningEl = document.getElementById("shlokaMeaning");
+      const refEl = document.getElementById("shlokaRef");
+
+      function showShloka(idx) {
+        box.style.opacity = "0";
+        setTimeout(() => {
+          sanskritEl.textContent = shlokas[idx].sanskrit;
+          meaningEl.textContent = `"${shlokas[idx].meaning}"`;
+          refEl.textContent = shlokas[idx].ref;
+          box.style.opacity = "1";
+        }, 250);
+      }
+
+      showShloka(0);
+      setInterval(() => {
+        shlokaIndex = (shlokaIndex + 1) % shlokas.length;
+        showShloka(shlokaIndex);
+      }, 4500);
+
+      // Countdown + progress bar + redirect
+      let remaining = WAIT_SECONDS;
+      const countdownEl = document.getElementById("countdown");
+      const progressBar = document.getElementById("progressBar");
+      const statusText = document.getElementById("statusText");
+
+      progressBar.style.width = `${(1 / WAIT_SECONDS) * 100}%`;
+
+      const timer = setInterval(() => {
+        remaining -= 1;
+        countdownEl.textContent = Math.max(remaining, 0);
+
+        const elapsed = WAIT_SECONDS - remaining;
+        progressBar.style.width = `${Math.min((elapsed / WAIT_SECONDS) * 100, 100)}%`;
+
+        if (remaining === 8) {
+          statusText.textContent = "Waking up the server...";
+        } else if (remaining === 3) {
+          statusText.textContent = "Almost there! Opening form...";
+        }
+
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.href = TARGET_URL;
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
